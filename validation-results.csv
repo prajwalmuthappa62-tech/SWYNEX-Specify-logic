@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0; enable=1; input_a=1; input_b=1),expected_output = 1,observed_output = 1 (Matches row T08 in practice-data.csv),PASS,Verified all 16 rows in truth-table.csv against practice-data.csv
+T02,Missing or empty input (reset=0; enable=1; input_a=BLANK; input_b=1),Flag missing field and reject; do not silently assume 0 or 1,Blank input_a detected and flagged as INVALID_MISSING_INPUT,PASS,Synthetic negative test case verified per data-dictionary rules
+T03,Constraint violation (reset=0; enable=1; input_a=2; input_b=1),Reject non-binary input outside {0; 1} domain,Value input_a=2 rejected as INVALID_BINARY_CONSTRAINT,PASS,Synthetic domain constraint test verified per specification
